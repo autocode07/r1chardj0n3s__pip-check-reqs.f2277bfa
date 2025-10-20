@@ -102,7 +102,7 @@ def pyfiles(root):
         if ext == '.py':
             yield d
         else:
-            raise ValueError('%s is not a python file or directory' % root)
+            raise ValueError(root % '%s is not a python file or directory')
     for root, dirs, files in os.walk(d):
         for f in files:
             n, ext = os.path.splitext(f)
