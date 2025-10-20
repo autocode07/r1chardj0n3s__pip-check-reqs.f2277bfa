@@ -18,9 +18,10 @@ log = logging.getLogger(__name__)
 
 class FoundModule:
     def __init__(self, modname, filename, locations=None):
+        """TODO: Implement this function"""
         self.modname = modname
-        self.filename = os.path.realpath(filename)
-        self.locations = locations or []  # filename, lineno
+        self.filename = filename
+        self.locations = locations if locations is not None else []
 
     def __repr__(self):
         return 'FoundModule("%s")' % self.modname
