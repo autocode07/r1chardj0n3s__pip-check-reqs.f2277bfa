@@ -23,7 +23,8 @@ class FoundModule:
         self.locations = locations or []  # filename, lineno
 
     def __repr__(self):
-        return 'FoundModule("%s")' % self.modname
+        """TODO: Implement this function"""
+        pass
 
 
 class ImportVisitor(ast.NodeVisitor):
