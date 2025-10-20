@@ -26,7 +26,7 @@ class FoundModule:
         return 'FoundModule("%s")' % self.modname
 
 
-class ImportVisitor(ast.NodeVisitor):
+class ImportVisitor():
     def __init__(self, options):
         super(ImportVisitor, self).__init__()
         self.__options = options
