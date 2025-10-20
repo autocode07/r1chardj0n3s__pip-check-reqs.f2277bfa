@@ -27,28 +27,6 @@ class FoundModule:
 
 
 class ImportVisitor(ast.NodeVisitor):
-    def __init__(self, options):
-        super(ImportVisitor, self).__init__()
-        self.__options = options
-        self.__modules = {}
-        self.__location = None
-
-    def set_location(self, location):
-        self.__location = location
-
-    def visit_Import(self, node):
-        for alias in node.names:
-            self.__addModule(alias.name, node.lineno)
-
-    def visit_ImportFrom(self, node):
-        if node.module == '__future__':
-            # not an actual module
-            return
-        for alias in node.names:
-            if node.module is None:
-                # relative import
-                continue
-            self.__addModule(node.module + '.' + alias.name, node.lineno)
 
     def __addModule(self, modname, lineno):
         if self.__options.ignore_mods(modname):
@@ -90,6 +68,28 @@ class ImportVisitor(ast.NodeVisitor):
         if modname not in self.__modules:
             self.__modules[modname] = FoundModule(modname, modpath)
         self.__modules[modname].locations.append((self.__location, lineno))
+
+    def visit_Import(self, node):
+        for alias in node.names:
+            self.__addModule(alias.name, node.lineno)
+    def __init__(self, options):
+        super(ImportVisitor, self).__init__()
+        self.__options = options
+        self.__modules = {}
+        self.__location = None
+
+    def set_location(self, location):
+        self.__location = location
+
+    def visit_ImportFrom(self, node):
+        if node.module == '__future__':
+            # not an actual module
+            return
+        for alias in node.names:
+            if node.module is None:
+                # relative import
+                continue
+            self.__addModule(node.module + '.' + alias.name, node.lineno)
 
     def finalise(self):
         return self.__modules
