@@ -26,7 +26,6 @@ def find_missing_reqs(options, requirements_filename):
 
     # 2. find which packages provide which files
     installed_files = {}
-    all_pkgs = (pkg.project_name for pkg in get_installed_distributions())
     for package in search_packages_info(all_pkgs):
         log.debug('installed package: %s (at %s)', package['name'],
                   package['location'])
@@ -34,20 +33,15 @@ def find_missing_reqs(options, requirements_filename):
             path = os.path.realpath(
                 os.path.join(package['location'], package_file),
             )
-            installed_files[path] = package['name']
             package_path = common.is_package_file(path)
             if package_path:
-                # we've seen a package file so add the bare package directory
-                # to the installed list as well as we might want to look up
-                # a package by its directory path later
-                installed_files[package_path] = package['name']
+                pass
 
     # 3. match imported modules against those packages
     used = collections.defaultdict(list)
     for modname, info in used_modules.items():
         # probably standard library if it's not in the files list
         if info.filename in installed_files:
-            used_name = canonicalize_name(installed_files[info.filename])
             log.debug('used module: %s (from package %s)', modname,
                       installed_files[info.filename])
             used[used_name].append(info)
