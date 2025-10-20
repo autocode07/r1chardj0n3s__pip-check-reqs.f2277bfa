@@ -27,11 +27,6 @@ class FoundModule:
 
 
 class ImportVisitor(ast.NodeVisitor):
-    def __init__(self, options):
-        super(ImportVisitor, self).__init__()
-        self.__options = options
-        self.__modules = {}
-        self.__location = None
 
     def set_location(self, location):
         self.__location = location
