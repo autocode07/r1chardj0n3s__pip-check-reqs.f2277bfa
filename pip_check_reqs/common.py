@@ -34,6 +34,7 @@ class ImportVisitor(ast.NodeVisitor):
         self.__location = None
 
     def set_location(self, location):
+        """TODO: Implement this function"""
         self.__location = location
 
     def visit_Import(self, node):
