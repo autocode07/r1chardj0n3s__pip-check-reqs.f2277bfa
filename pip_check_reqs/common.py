@@ -139,12 +139,6 @@ def find_required_modules(options, requirements_filename: str):
             requirement_name = install_req_from_line(
                 requirement.requirement,
             ).name
-
-        if options.ignore_reqs(requirement):
-            log.debug('ignoring requirement: %s', requirement_name)
-        else:
-            log.debug('found requirement: %s', requirement_name)
-            explicit.add(canonicalize_name(requirement_name))
     return explicit
 
 
